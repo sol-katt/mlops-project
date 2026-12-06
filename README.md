@@ -44,7 +44,7 @@ Yandex Object Storage.
 - [x] Настройка репозитория
 - [x] Обучение модели
 - [x] Создание sklearn Pipeline
-- [ ] Docker Batch
+- [x] Docker Batch
 - [ ] FastAPI и Docker Compose
 
 ## Локальный запуск обучения
@@ -80,3 +80,27 @@ Pipeline включает:
 
 Артефакт не хранится в Git и создаётся
 при выполнении обучения.
+
+## Docker Batch
+
+Для запуска обучения в Docker выполните:
+
+```bash
+docker compose up --build --exit-code-from train train
+```
+
+Контейнер загружает данные из S3, обучает Pipeline,
+рассчитывает метрики и сохраняет model.pkl
+в Docker Volume model_data.
+
+Необходимые переменные окружения:
+
+- AWS_ACCESS_KEY_ID
+- AWS_SECRET_ACCESS_KEY
+- AWS_DEFAULT_REGION
+- S3_ENDPOINT_URL
+- S3_BUCKET
+- S3_KEY
+
+Переменные задаются в локальном файле .env
+на основе .env.example.
