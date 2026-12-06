@@ -43,7 +43,7 @@ Yandex Object Storage.
 
 - [x] Настройка репозитория
 - [x] Обучение модели
-- [ ] Создание sklearn Pipeline
+- [x] Создание sklearn Pipeline
 - [ ] Docker Batch
 - [ ] FastAPI и Docker Compose
 
@@ -62,3 +62,21 @@ pip install -r requirements.txt
 
 Откройте `notebooks/01_training.ipynb`
 и последовательно выполните все ячейки.
+
+## Воспроизводимый ML-пайплайн
+
+Ноутбук notebooks/02_pipeline.ipynb содержит
+реализацию единого sklearn Pipeline.
+
+Pipeline включает:
+
+- SimpleImputer для числовых признаков;
+- OneHotEncoder для категориальных признаков;
+- ColumnTransformer;
+- RandomForestRegressor.
+
+После выполнения ноутбука обученный Pipeline
+сохраняется в artifacts/model.pkl.
+
+Артефакт не хранится в Git и создаётся
+при выполнении обучения.
