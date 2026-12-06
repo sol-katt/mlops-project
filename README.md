@@ -45,7 +45,7 @@ Yandex Object Storage.
 - [x] Обучение модели
 - [x] Создание sklearn Pipeline
 - [x] Docker Batch
-- [ ] FastAPI и Docker Compose
+- [x] FastAPI и Docker Compose
 
 ## Локальный запуск обучения
 
@@ -104,3 +104,72 @@ docker compose up --build --exit-code-from train train
 
 Переменные задаются в локальном файле .env
 на основе .env.example.
+
+
+## Запуск полного проекта
+
+Для сборки и запуска контейнеров:
+
+```bash
+docker compose up --build
+```
+
+Сервис train загружает данные из S3, обучает
+Pipeline и сохраняет его в Docker Volume.
+
+После успешного завершения train запускается
+сервис api, который загружает готовый Pipeline.
+
+Swagger UI: http://localhost:8000/docs
+
+Проверка работоспособности:
+
+```bash
+curl http://localhost:8000/health
+```
+
+## Пример запроса
+
+POST /predict
+
+```json
+{
+    "latitude": 51.43411,
+    "longitude": -0.16102,
+    "accommodates": 2,
+    "bathrooms": 1.0,
+    "bedrooms": 1.0,
+    "beds": 1.0,
+    "minimum_nights": 1.0,
+    "neighbourhood_cleansed": "Wandsworth",
+    "property_type": "Entire serviced apartment",
+    "room_type": "Entire home/apt"
+}
+```
+
+Пример ответа:
+
+```json
+{"prediction": 146.67}
+```
+
+Остановка контейнеров:
+
+```bash
+docker compose down
+```
+
+## Структура проекта
+
+- notebooks/ — ноутбуки обучения и Pipeline.
+- src/data.py — загрузка данных из S3.
+- src/pipeline.py — создание sklearn Pipeline.
+- src/train.py — обучение и сохранение модели.
+- src/api.py — FastAPI-приложение.
+- Dockerfile.train — образ обучения.
+- Dockerfile.api — образ API.
+- compose.yaml — конфигурация Docker Compose.
+- requirements.txt — зависимости ноутбуков.
+- requirements-docker.txt — зависимости обучения.
+- requirements-api.txt — зависимости API.
+- .env.example — шаблон переменных окружения.
