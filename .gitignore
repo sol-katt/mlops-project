@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
+!.env.example
+secretkeys.py
+
+# Data
+data/
+
+# Model artifacts
+*.pkl
+artifacts/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating systems
+.DS_Store
+Thumbs.db
