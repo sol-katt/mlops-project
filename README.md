@@ -173,3 +173,50 @@ docker compose down
 - requirements-docker.txt — зависимости обучения.
 - requirements-api.txt — зависимости API.
 - .env.example — шаблон переменных окружения.
+
+
+# ДЗ2. MLflow, тестирование, CI и Streamlit
+
+## Этапы разработки
+
+- [x] MLflow
+- [ ] Pytest
+- [ ] GitHub Actions
+- [ ] Streamlit
+- [ ] Дополнительное задание: статистическое сравнение моделей
+
+## Настройка окружения для ДЗ2
+
+Используется Python 3.12.
+
+```bash
+python3.12 -m venv .venv-dz2
+source .venv-dz2/bin/activate
+pip install -r requirements-dz2.txt
+```
+
+## MLflow
+
+Ноутбук `notebooks/03_mlflow.ipynb` содержит
+сравнение двух конфигураций RandomForestRegressor.
+
+Для каждого эксперимента регистрируются:
+- гиперпараметры модели;
+- метрики MAE, RMSE и R²;
+- обученный sklearn Pipeline.
+
+Результаты экспериментов хранятся локально
+в директории `mlruns/`.
+
+Для запуска необходимо настроить доступ к S3
+через файл `.env` и выполнить все ячейки ноутбука.
+
+### Результаты экспериментов
+
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Random Forest Baseline | 104.3278 | 663.0519 | 0.1853 |
+| Random Forest Regularized | 103.9703 | 667.2585 | 0.1749 |
+
+Оба эксперимента успешно зарегистрированы в MLflow.
+Проверена возможность загрузки сохранённого Pipeline.
