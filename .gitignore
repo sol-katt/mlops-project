@@ -30,3 +30,11 @@ artifacts/
 # Operating systems
 .DS_Store
 Thumbs.db
+
+# Homework 2
+.venv-dz2/
+mlruns/
+mlartifacts/
+mlflow.db
+.pytest_cache/
+.coverage

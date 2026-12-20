@@ -1,0 +1,4 @@
+-r requirements-api.txt
+mlflow==2.22.1
+ipykernel
+matplotlib
