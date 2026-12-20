@@ -40,6 +40,7 @@ Yandex Object Storage.
 - Git и GitHub
 - MLflow
 - Pytest
+- GitHub Actions
 
 ## Этапы разработки
 
@@ -55,7 +56,7 @@ Yandex Object Storage.
 
 - [x] MLflow
 - [x] Pytest
-- [ ] GitHub Actions
+- [x] GitHub Actions
 - [ ] Streamlit
 
 ### Дополнительное задание
@@ -192,6 +193,7 @@ docker compose down
 - tests/ — автоматические тесты.
 - pytest.ini — конфигурация Pytest.
 - requirements-dz2.txt — зависимости второй части проекта.
+- .github/workflows/tests.yml — автоматический запуск тестов.
 
 ## Настройка окружения для ДЗ2
 
@@ -261,3 +263,24 @@ pip install -r requirements-dz2.txt
 ```bash
 pytest -v
 ```
+
+## Continuous Integration
+
+Для автоматической проверки проекта используется
+GitHub Actions.
+
+Workflow расположен в файле
+`.github/workflows/tests.yml`.
+
+При каждом push и pull request выполняются:
+
+- подготовка окружения Ubuntu;
+- установка Python 3.12;
+- установка необходимых зависимостей;
+- запуск автоматических тестов pytest.
+
+CI не требует доступа к S3, секретных ключей,
+Docker или работающего MLflow-сервера.
+
+Результаты автоматических проверок доступны
+во вкладке Actions на GitHub.
